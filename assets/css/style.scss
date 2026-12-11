@@ -202,6 +202,33 @@ img {
     color: var(--ink);
 }
 
+// Submenus (Max 2026-12-11): no JS. Hover or keyboard focus opens one; on touch the first tap
+// shows it. The band can't scroll sideways any more or it would clip the menus.
+.ds-tabs { overflow: visible; }
+.ds-has-sub { position: relative; }
+.ds-submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 50;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--band);
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.ds-has-sub:hover > .ds-submenu,
+.ds-has-sub:focus-within > .ds-submenu { display: block; }
+.ds-tabs .ds-submenu a {
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+}
+.ds-tabs .ds-submenu li:last-child a { border-bottom: 0; }
+
 // ---- Shell: nav rail + window ----------------------------------------------
 
 .ds-shell {

@@ -15,15 +15,23 @@
         </form>
     </div>
     <nav class="ds-band" aria-label="Sections">
+        {{- /* Max 2026-12-11: three sections, others tucked under them. No Home tab (the wordmark is
+             home) and no Security tab (security writeups are blog posts). Keep in step with
+             maxdraco-cds/tools/gen_pages.py tab_items(). Submenus open on hover and keyboard focus. */}}
         <ul class="ds-band-inner ds-tabs">
-            <li><a href="/"{{ if eq $here "/" }} aria-current="page"{{ end }}>Home</a></li>
-            <li><a href="/blog/"{{ if hasPrefix $here "/blog/" }} aria-current="page"{{ end }}>Blog</a></li>
-            <li><a href="https://hack.maxdraco.com/">Security</a></li>
-            <li><a href="https://cds.maxdraco.com/">CDs</a></li>
+            <li class="ds-has-sub"><a href="/blog/"{{ if or (hasPrefix $here "/blog/") (hasPrefix $here "/wiki/") (hasPrefix $here "/gallery/") }} aria-current="page"{{ end }}>Blog <span aria-hidden="true">&#9662;</span></a>
+                <ul class="ds-submenu">
+                    <li><a href="/blog/">Posts</a></li>
+                    <li><a href="/wiki/">Wiki</a></li>
+                    <li><a href="/gallery/">Gallery</a></li>
+                </ul></li>
+            <li class="ds-has-sub"><a href="https://cds.maxdraco.com/">Buy/Sell CDs <span aria-hidden="true">&#9662;</span></a>
+                <ul class="ds-submenu">
+                    <li><a href="https://cds.maxdraco.com/#store">Shop CDs</a></li>
+                    <li><a href="https://cds.maxdraco.com/#buying">Sell me your CDs</a></li>
+                    <li><a href="https://cds.maxdraco.com/careers/">Careers</a></li>
+                </ul></li>
             <li><a href="https://furcago.com/">Furcago</a></li>
-            <li><a href="/gallery/"{{ if hasPrefix $here "/gallery/" }} aria-current="page"{{ end }}>Gallery</a></li>
-            <li><a href="/wiki/"{{ if hasPrefix $here "/wiki/" }} aria-current="page"{{ end }}>Wiki</a></li>
-            <li><a href="https://cds.maxdraco.com/careers/">Careers</a></li>
         </ul>
     </nav>
 </header>
