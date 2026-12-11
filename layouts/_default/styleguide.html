@@ -66,9 +66,9 @@
 </ol>
 
 <h3>Release (blog post as a CD listing)</h3>
-<p>Headed plainly ("Latest from the blog"). Each post is a CD release: the post's cover photo in a jewel case (black hinge spine, clear-plastic sheen), then title, artist, and a Discogs-style list of real fields only: format, released date, style (Furry travel or Notes) and location if the post has one. A post without a photo gets a blank slate case with the wordmark.</p>
+<p>Headed plainly ("Latest from the blog"). Each post is a CD release: the post's cover photo in a jewel case (black hinge spine, clear-plastic sheen), then title, artist, and a Discogs-style list of real fields only: format, released date, style (Furry travel or Notes) and location if the post has one. Point at a case (or tab to it) and it opens: the lid swings back on the hinge and the disc inside turns up. Every post’s disc is its own — the colour it splits the light into and the angle it rests at come from the post’s own URL, so no two sit the same way and each one looks the same on every build. A post with no cover yet gets the wordmark sleeve, tinted and ringed by that same seed, so a wall of them reads as different records rather than one blank repeated.</p>
 <div class="ds-releases">
-    <article class="ds-release"><span class="ds-case"><span class="ds-case-blank"><span>max<b>draco</b></span></span></span>
+    <article class="ds-release">{{ partial "cd-case.html" (dict "label" "Example trip" "seed" "styleguide/example-trip") }}
     <div class="ds-release-info"><h3>Example trip</h3><p class="ds-artist">Max Draco</p><dl><dt>Format</dt><dd>Blog post</dd><dt>Released</dt><dd>2026-01-01</dd><dt>Style</dt><dd>Furry travel</dd></dl></div></article>
 </div>
 
