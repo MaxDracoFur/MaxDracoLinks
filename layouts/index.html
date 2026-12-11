@@ -5,14 +5,18 @@
 
 {{/* Max 2026-12-11: the CD buying page is the main point, then the blog. No projects list,
      no filler. Copy comes from cds.maxdraco.com's own "Sell your CDs" section. */}}
-<h2 id="sell">Sell your CDs</h2>
+<h2 id="sell" class="ds-home-first">Sell your CDs</h2>
 <p>I buy CD collections of every genre and size, from a handful of discs to an entire library. No minimum, and I pick up larger collections anywhere in Chicago.</p>
-<p><a class="ds-btn ds-btn-go" href="https://cds.maxdraco.com/">How selling works</a></p>
+<p>For an offer, email <a href="mailto:admin@maxdraco.com">admin@maxdraco.com</a> with roughly how many discs you have, a photo of the spines, and where you are in Chicago.</p>
+<p class="ds-home-actions"><a class="ds-btn ds-btn-go" href="https://cds.maxdraco.com/">How selling works</a> <a class="ds-btn" href="https://www.discogs.com/seller/MaxDraco/profile">Shop the store</a></p>
 
-<h2 class="ds-vh">Blog</h2>
+{{/* The blog sits in its own band under a rule: no heading (Max: "Latest from the blog" is
+     redundant), but it must not read as part of the selling section. */}}
+<section class="ds-home-blog" aria-label="Blog">
 {{ $posts := partial "posts.html" . }}
 <div class="ds-releases">
     {{ range $posts }}{{ partial "cd-listing.html" . }}{{ end }}
 </div>
+</section>
 
 {{ end }}
