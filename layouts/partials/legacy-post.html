@@ -1,7 +1,7 @@
 
     {{ $slug := .File.TranslationBaseName }}
     {{ $posts := slice }}
-    {{ range site.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end }}
+    {{ range hugo.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end }}
     {{ $post := index (where $posts "slug" $slug) 0 }}
 
     {{ if $post }}

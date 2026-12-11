@@ -11,7 +11,7 @@
 {{- if and (eq .Section "blog") .IsPage }}
   {{- $type = "article" -}}
   {{- $slug := .File.TranslationBaseName -}}
-  {{- $posts := slice }}{{ range site.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end -}}
+  {{- $posts := slice }}{{ range hugo.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end -}}
   {{- with index (where $posts "slug" $slug) 0 }}
     {{- $title = printf "%s | Max Draco" .blog_title -}}
     {{- with .paragraphs }}{{ $desc = index . 0 | plainify | truncate 160 }}{{ end -}}
@@ -24,7 +24,7 @@
 {{- with .Params.cover_alt }}{{ $imgAlt = . }}{{ end -}}
 {{- if and (eq .Section "blog") .IsPage }}
   {{- $slug := .File.TranslationBaseName -}}
-  {{- $posts := slice }}{{ range site.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end -}}
+  {{- $posts := slice }}{{ range hugo.Data.blog.blog }}{{ $posts = $posts | append .post }}{{ end -}}
   {{- with index (where $posts "slug" $slug) 0 }}{{ $headline = .blog_title }}{{ with .date }}{{ $published = time . }}{{ end }}{{ end -}}
 {{- end -}}
 {{- $noindex := or .Params.noindex (in (slice "taxonomy" "term" "404") .Kind) -}}
