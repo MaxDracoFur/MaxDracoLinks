@@ -1,9 +1,7 @@
 {{/* One blog post as a catalog tile: big jewel case on top, release facts
      below. The blog page's grid; the home page uses cd-listing.html. */}}
 <article class="ds-tile">
-    <a class="ds-case" href="{{ .url }}" aria-label="{{ .title }}">
-        {{ with .cover }}<img src="{{ partial "img-url.html" (dict "src" . "w" 640) }}" alt="" loading="lazy">{{ else }}<span class="ds-case-blank"><span>max<b>draco</b></span></span>{{ end }}
-    </a>
+    {{ partial "cd-case.html" (dict "href" .url "label" .title "cover" .cover "seed" .url "w" 640) }}
     <h3><a href="{{ .url }}">{{ .title }}</a></h3>
     <p class="ds-tile-meta">{{ with .where }}{{ . }} · {{ end }}<time datetime="{{ .date }}">{{ .date }}</time></p>
 </article>

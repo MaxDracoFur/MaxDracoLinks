@@ -1,0 +1,28 @@
+{{/* One jewel case. Closed it shows the post's cover under the plastic; on hover or
+     keyboard focus the lid swings open on its left hinge and the disc is revealed.
+
+     Every case gets its own disc: the hue and the spin angle are derived from the
+     seed (the post's URL), so each post's disc is distinct and stays the same on
+     every build. A post with no cover_image yet gets the wordmark sleeve tinted the
+     same way, so drafts read as different records instead of one repeated blank.
+
+     The cover is decorative here: the post title sits beside it and the link
+     carries an aria-label, so a described image would only repeat them.
+
+     dict: href (optional; a case with no href renders as a span), label, cover,
+           seed, w (cover width to build). */}}
+{{- $seed := .seed | default .label -}}
+{{- $h := mod (hash.FNV32a $seed) 360 -}}
+{{- $a := add 12 (mod (hash.FNV32a (printf "spin:%s" $seed)) 46) -}}
+{{- $tag := printf `class="ds-case" style="--cd-h: %d; --cd-a: %ddeg"` $h $a -}}
+{{- if .href -}}
+<a {{ $tag | safeHTMLAttr }} href="{{ .href }}" aria-label="{{ .label }}">
+{{- else -}}
+<span {{ $tag | safeHTMLAttr }}>
+{{- end }}
+    <span class="ds-case-disc" aria-hidden="true"></span>
+    <span class="ds-case-lid">
+        {{- with .cover }}<img src="{{ partial "img-url.html" (dict "src" . "w" ($.w | default 640)) }}" alt="" loading="lazy">
+        {{- else }}<span class="ds-case-blank"><span>max<b>draco</b></span></span>{{ end }}
+    </span>
+{{- if .href }}</a>{{ else }}</span>{{ end }}
