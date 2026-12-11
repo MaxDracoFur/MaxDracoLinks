@@ -1,18 +1,18 @@
 {{- /* One page per gallery image (Max 2026-12-11: "an xkcd back, next, newest, shuffle" and
        "tagging back to events and articles like we do with the wiki").
 
-   Two sources, both Max's own photos, both served only through the watermark (wm.html):
+   Max 2026-12-11: every image the site shows is in the gallery ("all the images on the site
+   are there, making it a gallery"). Sources:
    1. Stage Gallery albums: assets/gallery/<album>/ with trip.json, pulled by
       tools/pull-gallery.sh (gitignored originals). The album is the image's event.
-   2. Photos the blog uses: a post's cover_image and its Markdown images, when the file is
-      under assets/res/. Screenshots of other people's pages ({{< shot >}}, static/) are not
-      Max's photos and never get the watermark, so they stay out. The profile picture is the
-      site mark, not a photo, so it stays out too.
+   2. Images the blog shows: a post's cover_image, its Markdown images and its {{< shot >}}
+      screenshots. Max's own files under assets/res/ go through the watermark (wm.html).
+      Screenshots of other people's pages live in static/ and are shown as they are, never
+      watermarked (layouts/shortcodes/shot.html says why); their caption is their description.
 
-   A photo only the drafts use is a draft page, so a publish build never shows a photo from an
-   unapproved post. The pages that use a photo are worked out in layouts/gallery/single.html
+   An image only the drafts use is a draft page, so a publish build never shows an image from an
+   unapproved post. The posts that use an image are worked out in layouts/partials/gallery-uses.html
    from the built pages, the same way the wiki finds the posts that name a term. */ -}}
-{{- $skip := slice "/res/pfp.jpg" -}}
 
 {{- /* 1. Stage albums */ -}}
 {{- range resources.Match "gallery/*/trip.json" -}}
@@ -47,16 +47,24 @@
         {{- with findRESubmatch `/(\d{4}-\d{2}-\d{2})/` ($fm.cover_source | default "") 1 }}{{ $taken = time (index (index . 0) 1) }}{{ end -}}
         {{- $imgs = $imgs | append (dict "src" . "alt" ($fm.cover_alt | default "") "date" $taken) -}}
       {{- end -}}
-      {{- /* In-text photos keep the post's order: a minute apart, so Next walks them top to bottom. */ -}}
-      {{- range $k, $m := findRESubmatch `!\[([^\]]*)\]\((/res/[^)\s]+)\)` $raw -1 -}}
-        {{- $imgs = $imgs | append (dict "src" (index $m 2) "alt" (index $m 1) "date" ($date.Add (mul (add $k 1) 60 1000000000))) -}}
+      {{- /* In-text images keep the post's order: a minute apart, so Next walks them top to bottom. */ -}}
+      {{- range $k, $m := findRESubmatch `!\[([^\]]*)\]\((/res/[^)\s]+)\)|\{\{<\s*shot\s+([^>]*)>\}\}` $raw -1 -}}
+        {{- $at := $date.Add (mul (add $k 1) 60 1000000000) -}}
+        {{- if index $m 2 -}}
+          {{- $imgs = $imgs | append (dict "src" (index $m 2) "alt" (index $m 1) "date" $at) -}}
+        {{- else -}}
+          {{- $a := dict }}{{ range findRESubmatch `(\w+)="([^"]*)"` (index $m 3) -1 }}{{ $a = merge $a (dict (index . 1) (index . 2)) }}{{ end -}}
+          {{- with $a.src }}{{ $imgs = $imgs | append (dict "src" . "alt" ($a.alt | default "") "caption" ($a.caption | default "") "date" $at) }}{{ end -}}
+        {{- end -}}
       {{- end -}}
       {{- range $imgs -}}
         {{- $src := .src -}}
-        {{- if and (hasPrefix $src "/res/") (not (in $skip $src)) (resources.Get (strings.TrimPrefix "/" $src)) -}}
+        {{- $own := and (hasPrefix $src "/res/") (resources.Get (strings.TrimPrefix "/" $src)) -}}
+        {{- $static := and (not $own) (hasPrefix $src "/") (fileExists (printf "static%s" $src)) -}}
+        {{- if or $own $static -}}
           {{- $prev := index $found $src | default dict -}}
           {{- $d := .date -}}{{ with $prev.date }}{{ if .Before $d }}{{ $d = . }}{{ end }}{{ end -}}
-          {{- $found = merge $found (dict $src (dict "date" $d "alt" (or $prev.alt .alt) "published" (or $prev.published (not $draft)))) -}}
+          {{- $found = merge $found (dict $src (dict "date" $d "alt" (or $prev.alt .alt) "caption" (or $prev.caption .caption) "static" (not $own) "published" (or $prev.published (not $draft)))) -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}
@@ -69,6 +77,6 @@
       "title" ($v.date.Format "January 2, 2006")
       "dates" (dict "date" $v.date)
       "draft" (not $v.published)
-      "params" (dict "src" (strings.TrimPrefix "/" $src) "cover_image" $src "alt" $v.alt)
+      "params" (dict "src" (strings.TrimPrefix "/" $src) "cover_image" $src "alt" $v.alt "caption" $v.caption "static" $v.static)
   ) -}}
 {{- end -}}
