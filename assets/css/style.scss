@@ -1553,3 +1553,14 @@ a.dict-term {
     margin: 0;
     font: 0.95rem var(--ui);
 }
+
+// Home page (Max 2026-12-11): the offer starts at the top of the panel (the hidden h1 would
+// otherwise leave the h2's top margin as a blank band), and the blog sits under a rule.
+.ds-window h2.ds-home-first { margin-top: 0; }
+.ds-home-actions .ds-btn { margin: 0 0.5rem 0.4rem 0; }
+.ds-home-blog {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+.ds-release-info .ds-tile-meta { margin-top: 0.25rem; }

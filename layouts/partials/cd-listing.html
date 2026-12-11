@@ -1,13 +1,9 @@
 {{/* One blog post as a CD release: jewel case with the post's cover, then
-     the release facts. Only real fields: no invented catalogue numbers. */}}
+     the title and date (Max 2026-12-11: no "Format: Blog post" label rows). Only real fields: no invented catalogue numbers. */}}
 <article class="ds-release">
     {{ partial "cd-case.html" (dict "href" .url "label" .title "cover" .cover "seed" .url "w" 480) }}
     <div class="ds-release-info">
         <h3><a href="{{ .url }}">{{ .title }}</a></h3>
-        <dl>
-            <dt>Format</dt><dd>Blog post</dd>
-            <dt>Released</dt><dd><time datetime="{{ .date }}">{{ .date }}</time></dd>
-            {{ with .where }}<dt>Location</dt><dd>{{ . }}</dd>{{ end }}
-        </dl>
+        <p class="ds-tile-meta">{{ with .where }}{{ . }} · {{ end }}<time datetime="{{ .date }}">{{ .date }}</time></p>
     </div>
 </article>
