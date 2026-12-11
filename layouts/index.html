@@ -3,33 +3,13 @@
      document outline (one h1 per page), hidden visually with .ds-vh. */}}
 <h1 class="ds-vh">Max Draco</h1>
 
-<h2 id="projects">Projects</h2>
-<ol class="ds-tracklist">
-    <li>
-        <span class="ds-pos">1</span>
-        <div class="ds-track"><a class="ds-name" href="https://furcago.com/">Furcago</a><span class="ds-desc">The furries of Chicago: the community's site and its directory of local chats.</span></div>
-        <span class="ds-len"><span class="ds-host">furcago.com</span> <span class="ds-badge">Open</span></span>
-    </li>
-    <li>
-        <span class="ds-pos">2</span>
-        <div class="ds-track"><a class="ds-name" href="https://cds.maxdraco.com/">Max Draco CDs</a><span class="ds-desc">Sell me your CDs, or browse the store. Graded and shipped from Chicago.</span></div>
-        <span class="ds-len"><span class="ds-host">cds.</span> <span class="ds-badge">Open</span></span>
-    </li>
-    <li>
-        <span class="ds-pos">3</span>
-        {{- /* Open once any hacker post is published (series: hacker; drafts/future posts aren't built). */ -}}
-        {{- $hackLive := where (where site.RegularPages "Section" "blog") "Params.series" "hacker" }}
-        <div class="ds-track"><a class="ds-name" href="https://hack.maxdraco.com/">Security research</a><span class="ds-desc">Hardware, network and badge hacking. {{ if $hackLive }}Writeups at hack.maxdraco.com.{{ else }}Writeups will be published at hack.maxdraco.com.{{ end }}</span></div>
-        <span class="ds-len"><span class="ds-host">hack.</span> {{ if $hackLive }}<span class="ds-badge">Open</span>{{ else }}<span class="ds-badge ds-badge-soon">Soon</span>{{ end }}</span>
-    </li>
-    <li>
-        <span class="ds-pos">4</span>
-        <div class="ds-track"><a class="ds-name" href="/blog/">Blog</a><span class="ds-desc">What I find and check: the CD trade, the places we meet, and the security work.</span></div>
-        <span class="ds-len"><span class="ds-host">blog.</span> <span class="ds-badge">Open</span></span>
-    </li>
-</ol>
+{{/* Max 2026-12-11: the CD buying page is the main point, then the blog. No projects list,
+     no filler. Copy comes from cds.maxdraco.com's own "Sell me your CDs" section. */}}
+<h2 id="sell">Sell me your CDs</h2>
+<p>I buy CD collections of every genre and size, from a handful of discs to an entire library. No minimum, and I pick up larger collections anywhere in Chicago.</p>
+<p><a class="ds-btn ds-btn-go" href="https://cds.maxdraco.com/">How selling works</a></p>
 
-<h2>Latest from the blog</h2>
+<h2 class="ds-vh">Blog</h2>
 {{ $posts := partial "posts.html" . }}
 <div class="ds-releases">
     {{ range $posts }}{{ partial "cd-listing.html" . }}{{ end }}
