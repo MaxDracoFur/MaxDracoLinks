@@ -10,3 +10,8 @@ assets/gallery/
 
 # Source health pulled at build time from the homelab checker (tools/dictionary.py sync).
 data/source_health.json
+
+# Build output (Max 2026-12-11): every build rewrites these, so a tracked copy is always stale and
+# dirties the tree. tools/repo_hygiene.py refuses them if they come back.
+public/
+resources/_gen/
