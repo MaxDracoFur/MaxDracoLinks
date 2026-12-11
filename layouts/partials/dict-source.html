@@ -3,7 +3,7 @@
        Dead = two failed daily checks in a row: link the Wayback copy instead. */ -}}
 {{- $s := .source -}}
 {{- $h := dict -}}
-{{- with site.Data.source_health }}{{ with .sources }}{{ with index . $s.url }}{{ $h = . }}{{ end }}{{ end }}{{ end -}}
+{{- with hugo.Data.source_health }}{{ with .sources }}{{ with index . $s.url }}{{ $h = . }}{{ end }}{{ end }}{{ end -}}
 {{- $status := or $h.status "unchecked" -}}
 {{- $checked := "" -}}{{ with $h.checked_at }}{{ $checked = (time .).Format "2006-01-02" }}{{ end -}}
 <li class="dict-source dict-{{ $status }}">
