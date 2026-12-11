@@ -1,12 +1,11 @@
 {{ define "main" }}
-{{- $img := resources.Get .Params.src -}}
-{{- $full := partial "wm.html" (dict "img" $img "w" 1800) -}}
+{{- $full := partial "gallery-img.html" (dict "page" . "w" 1800) -}}
 {{- $all := partialCached "gallery-order.html" . -}}
 {{- $n := len $all -}}
 {{- $i := 0 }}{{ range $k, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end -}}
 {{- $uses := partial "gallery-uses.html" . -}}
-{{- /* Text under a photo only when it already has some (a Stage caption), or when the photo is
-       used in at least params.gallery_caption_min_uses posts (Max 2026-12-11: "no descriptions
+{{- /* Text under an image only when it already has some (a Stage or screenshot caption), or
+       when at least params.gallery_caption_min_uses posts use it (then the post's alt text) (Max 2026-12-11: "no descriptions
        except if there is one or if they're used in some number of articles"). */ -}}
 {{- $caption := .Params.caption -}}
 {{- if and (not $caption) (ge (len $uses) site.Params.gallery_caption_min_uses) }}{{ $caption = .Params.alt }}{{ end -}}
@@ -16,8 +15,8 @@
     <h1 class="gal-title">{{ .Title }}</h1>
     {{ partial "gallery-nav.html" $nav }}
     <figure class="gal-figure">
-        <a href="{{ $full.RelPermalink }}"><img src="{{ $full.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ or .Params.alt .Params.event .Title }}"></a>
-        {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        <a href="{{ $full.url }}"><img src="{{ $full.url }}"{{ with $full.width }} width="{{ . }}"{{ end }}{{ with $full.height }} height="{{ . }}"{{ end }} alt="{{ or .Params.alt .Params.event .Title }}"></a>
+        {{ with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
     </figure>
     {{ partial "gallery-nav.html" $nav }}
     {{ if or .Params.event $uses }}

@@ -1,6 +1,6 @@
 {{ define "main" }}
 <h1>Gallery</h1>
-<p class="ds-meta">Photos from cons, meetups, trips and the blog. Every image is watermarked.</p>
+<p class="ds-meta">Every image on the site.</p>
 {{- /* Newest first. Each photo opens its own page (layouts/gallery/single.html) with
        First/Back/Shuffle/Next/Newest and the posts that use it. Album photos come from Stage
        (tools/pull-gallery.sh); blog photos from the posts (content/gallery/_content.gotmpl). */ -}}
@@ -10,8 +10,8 @@
     {{ $seen := dict }}
     {{ range sort . "Date" "desc" }}
     {{ $id := "" }}{{ with .Params.album }}{{ if not (index $seen .) }}{{ $id = . }}{{ $seen = merge $seen (dict . true) }}{{ end }}{{ end }}
-    {{ $thumb := partial "wm.html" (dict "img" (resources.Get .Params.src) "w" 900) }}
-    <a href="{{ .RelPermalink }}" class="ds-photo"{{ with $id }} id="{{ . }}"{{ end }}><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ or .Params.alt .Params.event .Title }}" loading="lazy"></a>
+    {{ $thumb := partial "gallery-img.html" (dict "page" . "w" 900) }}
+    <a href="{{ .RelPermalink }}" class="ds-photo"{{ with $id }} id="{{ . }}"{{ end }}><img src="{{ $thumb.url }}"{{ with $thumb.width }} width="{{ . }}"{{ end }}{{ with $thumb.height }} height="{{ . }}"{{ end }} alt="{{ or .Params.alt .Params.event .Title }}" loading="lazy"></a>
     {{ end }}
 </div>
 {{ else }}

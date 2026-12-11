@@ -1,0 +1,11 @@
+{{- /* The image a gallery page shows, at width .w: Max's own files watermarked (wm.html),
+       screenshots of other people's pages from static/ as they are (never watermarked).
+       Returns dict url, width, height. */ -}}
+{{- $p := .page -}}
+{{- if $p.Params.static -}}
+  {{- $u := printf "/%s" $p.Params.src -}}
+  {{- $w := 0 }}{{ $h := 0 }}{{ with imageConfig (printf "static%s" $u) }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+  {{- return dict "url" $u "width" $w "height" $h -}}
+{{- end -}}
+{{- $r := partial "wm.html" (dict "img" (resources.Get $p.Params.src) "w" .w) -}}
+{{- return dict "url" $r.RelPermalink "width" $r.Width "height" $r.Height -}}
