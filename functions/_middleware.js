@@ -10,6 +10,13 @@ export async function onRequest ({ request, next }) {
     url.port = ''
     return Response.redirect(url.toString(), 301)
   }
+  // Max 2026-12-11: "I don't think we need an about page". Old links land on the home page.
+  if (url.pathname === '/about' || url.pathname === '/about/') {
+    url.pathname = '/'
+    url.protocol = 'https:'
+    url.port = ''
+    return Response.redirect(url.toString(), 301)
+  }
   // Max 2026-12-11: the dictionary is now the wiki. Same pages, new prefix; old links keep working.
   if (url.pathname === '/dictionary' || url.pathname.startsWith('/dictionary/')) {
     url.pathname = '/wiki' + url.pathname.slice('/dictionary'.length)
