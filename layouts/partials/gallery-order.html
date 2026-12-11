@@ -1,0 +1,3 @@
+{{- /* Gallery images oldest first: the order First/Back/Next/Newest walk (xkcd style).
+       Called with partialCached, so the sort runs once per build. */ -}}
+{{- return sort (where site.RegularPages "Section" "gallery") "Date" "asc" -}}

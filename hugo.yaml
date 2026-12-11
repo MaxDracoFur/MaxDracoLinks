@@ -23,3 +23,7 @@ permalinks:
     dictionary: /wiki/:sections[1:]/:contentbasename/
   section:
     dictionary: /wiki/:sections[1:]/
+params:
+  # Gallery (Max 2026-12-11): a photo page shows no text under the photo unless it already has a
+  # caption, or at least this many blog posts use the photo; then the post's alt text is shown.
+  gallery_caption_min_uses: 3

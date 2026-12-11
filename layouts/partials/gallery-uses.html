@@ -1,0 +1,11 @@
+{{- /* Blog posts that use a gallery image: as the cover, or as a Markdown image in the text.
+       Same idea as the wiki's "Read more on this site" (layouts/dictionary/single.html), which
+       scans the posts for the term. Takes the image page; returns pages, newest first. */ -}}
+{{- $src := printf "/%s" .Params.src -}}
+{{- $uses := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+  {{- if or (eq .Params.cover_image $src) (strings.Contains .RawContent (printf "](%s)" $src)) -}}
+    {{- $uses = $uses | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return sort $uses "Date" "desc" -}}

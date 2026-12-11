@@ -1,0 +1,12 @@
+{{- /* xkcd-style row: First / Back / Shuffle / Next / Newest. Ends show as plain text.
+       Shuffle works without JS: its link is a fixed other photo picked at build time. With JS,
+       assets/js/gallery.js picks a random one from data-pool instead. */ -}}
+{{- $all := .all }}{{ $i := .i }}{{ $n := .n -}}
+{{- $pool := slice }}{{ range $all }}{{ $pool = $pool | append .RelPermalink }}{{ end -}}
+{{- /* k is between 1 and n-1, so the fallback is never this photo. */ -}}
+{{- $pick := index $all (mod (add $i (math.Max 1 (div $n 2) | int)) $n) -}}
+<nav class="gal-nav" aria-label="Gallery">
+    {{ if gt $i 0 }}<a href="{{ (index $all 0).RelPermalink }}" rel="first">|&lt; First</a><a href="{{ (index $all (sub $i 1)).RelPermalink }}" rel="prev">&lt; Back</a>{{ else }}<span>|&lt; First</span><span>&lt; Back</span>{{ end }}
+    {{ if gt $n 1 }}<a href="{{ $pick.RelPermalink }}" class="gal-shuffle" data-pool="{{ delimit $pool " " }}">Shuffle</a>{{ else }}<span>Shuffle</span>{{ end }}
+    {{ if lt $i (sub $n 1) }}<a href="{{ (index $all (add $i 1)).RelPermalink }}" rel="next">Next &gt;</a><a href="{{ (index $all (sub $n 1)).RelPermalink }}" rel="last">Newest &gt;|</a>{{ else }}<span>Next &gt;</span><span>Newest &gt;|</span>{{ end }}
+</nav>
