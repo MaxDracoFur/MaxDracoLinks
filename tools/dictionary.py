@@ -72,7 +72,7 @@ SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 NOT_RE2 = re.compile(r"\(\?[=!<]|\\[1-9]")
 
 SHORTCODE = re.compile(r'\{\{[<%]\s*term\s+"?([A-Za-z0-9-]+)"?(?:\s+"[^"]*")?\s*[>%]\}\}')
-MD_LINK = re.compile(r'\[[^\]]*\]\((?:https://maxdraco\.com)?/dictionary/([A-Za-z0-9-]+)/?\)')
+MD_LINK = re.compile(r'\[[^\]]*\]\((?:https://maxdraco\.com)?/(?:dictionary|wiki)/([A-Za-z0-9-]+)/?\)')
 MASKS = [
     re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.M | re.S),   # fenced code
     re.compile(r"`[^`\n]+`"),                               # inline code

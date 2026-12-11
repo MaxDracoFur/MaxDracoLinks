@@ -1,8 +1,8 @@
 {{- /* Wiki breadcrumb for dictionary pages: Dictionary / <primary topic> / <term>, or
        Dictionary / Topics / <topic>. seo.html emits the same trail as BreadcrumbList JSON-LD. */ -}}
-{{- $crumbs := slice (dict "name" "Dictionary" "url" "/dictionary/") -}}
+{{- $crumbs := slice (dict "name" "Wiki" "url" "/wiki/") -}}
 {{- if eq .Layout "topic" -}}
-  {{- $crumbs = $crumbs | append (dict "name" "Topics" "url" "/dictionary/topics/") -}}
+  {{- $crumbs = $crumbs | append (dict "name" "Topics" "url" "/wiki/topics/") -}}
 {{- else -}}
   {{- with index (.Params.topics | default slice) 0 -}}
     {{- with site.GetPage (printf "/dictionary/topics/%s" .) -}}{{ $crumbs = $crumbs | append (dict "name" .Title "url" .RelPermalink) }}{{- end -}}

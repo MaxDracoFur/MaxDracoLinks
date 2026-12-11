@@ -10,12 +10,12 @@
     {{- $label := "Page" -}}
     {{- $words := slice -}}
     {{- if and (eq .Section "dictionary") .Params.term_kind -}}
-      {{- $label = printf "Dictionary: %s" (.Params.term_kind | humanize) -}}
+      {{- $label = printf "Wiki: %s" (.Params.term_kind | humanize) -}}
       {{- $words = $words | append .Params.term_kind -}}
       {{- range .Params.topics }}{{ with site.GetPage (printf "/dictionary/topics/%s" .) }}{{ $words = $words | append .Title }}{{ end }}{{ end -}}
       {{- range .Params.classification }}{{ $words = $words | append .clause }}{{ end -}}
     {{- else if eq .Layout "topic" -}}
-      {{- $label = "Dictionary topic" -}}
+      {{- $label = "Wiki topic" -}}
     {{- else if and (eq .Section "blog") .IsPage -}}
       {{- $label = "Blog post" -}}
     {{- end -}}

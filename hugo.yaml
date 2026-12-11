@@ -15,3 +15,11 @@ outputFormats:
     notAlternative: true
 outputs:
   home: [HTML, RSS, SearchIndex]
+# Max 2026-12-11: "can we rename dictionary to wiki?" The content section stays content/dictionary
+# (tools/dictionary.py, GetPage paths and tests key on it); only the public URL moves to /wiki/.
+# Old /dictionary/... URLs 301 to /wiki/... in functions/_middleware.js.
+permalinks:
+  page:
+    dictionary: /wiki/:sections[1:]/:contentbasename/
+  section:
+    dictionary: /wiki/:sections[1:]/

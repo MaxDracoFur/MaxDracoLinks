@@ -1,6 +1,6 @@
 ---
-title: "Dictionary"
-summary: "Max Draco's dictionary: what the tools, technologies, places and things named on this site are, with checked sources."
+title: "Wiki"
+summary: "Max Draco's wiki: what the tools, technologies, places and things named on this site are, with checked sources."
 # Max approved the dictionary 2026-11-11 (card maxdraco-dictionary). tools/dictionary.py refuses a
 # published term under a draft index, so this stays draft: false while any term is published.
 draft: false
