@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $img := resources.Get .Params.src -}}
+{{- $full := partial "wm.html" (dict "img" $img "w" 1800) -}}
+{{- $all := partialCached "gallery-order.html" . -}}
+{{- $n := len $all -}}
+{{- $i := 0 }}{{ range $k, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end -}}
+{{- $uses := partial "gallery-uses.html" . -}}
+{{- /* Text under a photo only when it already has some (a Stage caption), or when the photo is
+       used in at least params.gallery_caption_min_uses posts (Max 2026-12-11: "no descriptions
+       except if there is one or if they're used in some number of articles"). */ -}}
+{{- $caption := .Params.caption -}}
+{{- if and (not $caption) (ge (len $uses) site.Params.gallery_caption_min_uses) }}{{ $caption = .Params.alt }}{{ end -}}
+{{- $nav := dict "all" $all "i" $i "n" $n -}}
+<article class="gal-page">
+    <p class="ds-meta gal-crumbs"><a href="/gallery/">Gallery</a></p>
+    <h1 class="gal-title">{{ .Title }}</h1>
+    {{ partial "gallery-nav.html" $nav }}
+    <figure class="gal-figure">
+        <a href="{{ $full.RelPermalink }}"><img src="{{ $full.RelPermalink }}" width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ or .Params.alt .Params.event .Title }}"></a>
+        {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{ partial "gallery-nav.html" $nav }}
+    {{ if or .Params.event $uses }}
+    <ul class="gal-tags">
+        {{ with .Params.event }}<li><span class="ds-meta">Event</span> <a href="/gallery/#{{ $.Params.album }}">{{ . }}</a>{{ with $.Params.city }} <span class="ds-meta">{{ . }}</span>{{ end }}</li>{{ end }}
+        {{ range $uses }}<li><span class="ds-meta">Used in</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a> <time class="ds-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ if .Draft }} <span class="ds-badge ds-badge-soon">draft</span>{{ end }}</li>{{ end }}
+    </ul>
+    {{ end }}
+</article>
+{{ with resources.Get "js/gallery.js" | resources.Minify | resources.Fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}
