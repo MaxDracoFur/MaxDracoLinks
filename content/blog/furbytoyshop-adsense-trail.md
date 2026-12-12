@@ -11,7 +11,6 @@ introduces: []
 uses: []
 cover_image: "/res/covers/furbytoyshop-adsense-trail.jpg"
 cover_source: "stage:outbox/maxdraco-hack/2025-06-14/2025-06-14-01.jpg"
-cover_alt: "Max at a hacker conference table under a towering stack of tinfoil hats, face covered by a dragon sticker."
 summary: "Two unrelated hobby sites, one shared AdSense account. Here's how a public ID in page source ties sites together, and what a domain's history in the Wayback Machine says about who owns it now."
 ---
 
